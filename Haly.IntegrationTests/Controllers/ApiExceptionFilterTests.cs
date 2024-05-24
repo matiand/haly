@@ -15,7 +15,7 @@ public class ApiExceptionFilterTests(HalyApiFactory apiFactory) : IClassFixture<
     [Fact]
     public async Task Filter_ReturnsAProblemResponse_WhenEndpointThrowsAnException()
     {
-        var user = ModelFactory.Me.Generate();
+        var user = TestDataBuilder.Me.Generate();
         var tooManyRequestsException = new ApiException("",
             StatusCodes.Status429TooManyRequests,
             null!,
@@ -38,7 +38,7 @@ public class ApiExceptionFilterTests(HalyApiFactory apiFactory) : IClassFixture<
     [Fact]
     public async Task Filter_ReturnsA404Problem_WhenResourceIsNotFound()
     {
-        var user = ModelFactory.Me.Generate();
+        var user = TestDataBuilder.Me.Generate();
         var client = apiFactory
             .AuthenticateWith(user)
             .MockSpotifyService(spotify => { spotify.GetUser(Arg.Any<string>()).ReturnsNull(); })

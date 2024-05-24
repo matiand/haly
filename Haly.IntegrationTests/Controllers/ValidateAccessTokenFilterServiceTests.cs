@@ -25,7 +25,7 @@ public class ValidateAccessTokenFilterServiceTests(HalyApiFactory apiFactory) : 
     [Fact]
     public async Task Filter_AllowsCallingProtectedEndpoints_WhenUserIsAuthenticated()
     {
-        var user = ModelFactory.Me.Generate();
+        var user = TestDataBuilder.Me.Generate();
         var client = apiFactory
             .AuthenticateWith(user)
             .MockSpotifyService(spotify => { spotify.GetUser(Arg.Any<string>()).ReturnsNull(); })

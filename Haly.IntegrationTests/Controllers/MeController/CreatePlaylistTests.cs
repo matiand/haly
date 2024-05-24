@@ -13,10 +13,10 @@ public class CreatePlaylistTests(HalyApiFactory apiFactory) : IClassFixture<Haly
     public async Task Create_Returns201Created_WhenPlaylistIsCreated()
     {
         // Arrange
-        var newPlaylist = ModelFactory.Playlist.Generate();
+        var newPlaylist = TestDataBuilder.Playlist.Generate();
 
         var httpClient = apiFactory
-            .AuthenticateWith(ModelFactory.Me.Generate())
+            .AuthenticateWith(TestDataBuilder.Me.Generate())
             .MockSpotifyService(spotify =>
             {
                 spotify.CreatePlaylist(Arg.Any<string>(), Arg.Any<string>()).Returns(newPlaylist);

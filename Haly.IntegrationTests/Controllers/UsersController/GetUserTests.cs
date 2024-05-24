@@ -14,10 +14,10 @@ public class GetUserTests(HalyApiFactory apiFactory) : IClassFixture<HalyApiFact
     public async Task GetUser_Returns200Ok_WhenUserIsFound()
     {
         // Arrange
-        var user = ModelFactory.PublicUser.Generate();
+        var user = TestDataBuilder.PublicUser.Generate();
 
         var httpClient = apiFactory
-            .AuthenticateWith(ModelFactory.Me.Generate())
+            .AuthenticateWith(TestDataBuilder.Me.Generate())
             .MockSpotifyService(spotify =>
             {
                 spotify.GetUser(Arg.Any<string>()).Returns(user);

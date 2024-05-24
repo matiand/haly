@@ -4,7 +4,7 @@ using Mapster;
 
 namespace Haly.IntegrationTests;
 
-public static class ModelFactory
+public static class TestDataBuilder
 {
     public static Faker<PrivateUser> Me => new Faker<PrivateUser>()
         .RuleFor(u => u.Id, f => f.Random.AlphaNumeric(length: 12))
