@@ -78,5 +78,4 @@ if (app.Environment.IsProduction())
     app.UseStaticFiles();
 }
 
-app.ApplyMigrations();
 app.Run();
