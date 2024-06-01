@@ -27,6 +27,7 @@ public class JobsController : ApiControllerBase
     [HttpGet("new-releases/completed/latest")]
     [SwaggerOperation(Summary = "Get latest completed 'Collect new releases' job")]
     [SwaggerResponse(statusCode: 200, "A job", typeof(NewReleasesJobDto))]
+    [SwaggerResponse(statusCode: 404, "Not found", typeof(Problem))]
     public async Task<ActionResult<NewReleasesJobDto>> GetLatestCompletedNewReleasesJob(ICurrentUserStore meStore)
     {
         var user = meStore.User!;
