@@ -1,10 +1,8 @@
 using Haly.WebApp;
 using Haly.WebApp.Data;
-using Haly.WebApp.Features.CurrentUser;
 using Haly.WebApp.Features.CurrentUser.TokenManagement;
 using Haly.WebApp.Models;
 using Haly.WebApp.ThirdPartyApis.Spotify;
-using Mapster;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,7 +22,7 @@ public static class WebApplicationFactoryExtensions
             {
                 var mock = Substitute.For<ICurrentUserStore>();
                 mock.Token.Returns("foo");
-                mock.User.Returns(me.Adapt<PrivateUserDto>());
+                mock.User.Returns(me);
 
                 services.RemoveAll<ICurrentUserStore>();
                 services.AddSingleton<ICurrentUserStore>(_ => mock);

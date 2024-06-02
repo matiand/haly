@@ -4,8 +4,8 @@ namespace Haly.WebApp.Features.CurrentUser.TokenManagement;
 
 public interface ICurrentUserStore
 {
-    PrivateUserDto? User { get; }
+    PrivateUser? User { get; }
     string? Token { get; }
     bool IsEmpty { get; }
-    void Update(string token, PrivateUser user);
+    Task Update(string token);
 }

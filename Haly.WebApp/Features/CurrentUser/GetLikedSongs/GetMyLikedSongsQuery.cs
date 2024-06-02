@@ -1,10 +1,11 @@
 using Haly.WebApp.Data;
+using Haly.WebApp.Models;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Haly.WebApp.Features.CurrentUser.GetLikedSongs;
 
-public record GetMyLikedSongsQuery(PrivateUserDto User) : IRequest<GetMyLikedSongsQueryResponse>;
+public record GetMyLikedSongsQuery(PrivateUser User) : IRequest<GetMyLikedSongsQueryResponse>;
 
 public class GetMyLikedSongsQueryHandler(LibraryContext db)
     : IRequestHandler<GetMyLikedSongsQuery, GetMyLikedSongsQueryResponse>

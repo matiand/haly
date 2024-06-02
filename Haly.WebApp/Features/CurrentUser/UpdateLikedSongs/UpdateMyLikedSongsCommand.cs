@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Haly.WebApp.Features.CurrentUser.UpdateLikedSongs;
 
-public record UpdateMyLikedSongsCommand(PrivateUserDto User) : IRequest;
+public record UpdateMyLikedSongsCommand(PrivateUser User) : IRequest;
 
 public class UpdateMyLikedSongsHandler(ISpotifyService spotifyService, ICurrentUserStore meStore, LibraryContext db)
     : IRequestHandler<UpdateMyLikedSongsCommand>

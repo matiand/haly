@@ -26,11 +26,12 @@ public class MeController : ApiControllerBase
     [SwaggerResponse(statusCode: 201, "User created", typeof(PrivateUserDto))]
     [SwaggerOperationFilter(typeof(GettingStartedFilter))]
     [CallsSpotifyApi(SpotifyScopes.UserReadPrivate)]
-    public async Task<ActionResult<PrivateUserDto>> PutCurrentUser([FromBody] string spotifyToken)
+    public async Task<ActionResult<PrivateUserDto>> PutCurrentUser([FromBody] string spotifyToken,
+        ICurrentUserStore meStore)
     {
-        var user = await Mediator.Send(new UpdateAccessTokenCommand(spotifyToken));
+        await meStore.Update(spotifyToken);
 
-        var response = await Mediator.Send(new UpdateCurrentUserCommand(user));
+        var response = await Mediator.Send(new UpdateCurrentUserCommand(meStore.User!));
         if (response.Created)
         {
             // This is the only endpoint in our API that returns a 'User', so it's not possible to provide
