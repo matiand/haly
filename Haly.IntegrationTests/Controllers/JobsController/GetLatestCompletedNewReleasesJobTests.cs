@@ -70,5 +70,5 @@ public class GetLatestCompletedNewReleasesJobTests(HalyApiFactory apiFactory) : 
         job.Albums.Should().HaveCount(3 * 3);
     }
 
-    public async Task DisposeAsync() => await apiFactory.ResetDatabase();
+    public Task DisposeAsync() => apiFactory.ResetDatabase();
 }

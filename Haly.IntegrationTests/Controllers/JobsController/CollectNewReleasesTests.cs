@@ -72,8 +72,5 @@ public class CollectNewReleasesTests(HalyApiFactory apiFactory) : IAsyncLifetime
         _job!.All.Should().OnlyContain(i => i.ReleaseDate >= sixMonthsAgo);
     }
 
-    public Task DisposeAsync()
-    {
-        return apiFactory.ResetDatabase();
-    }
+    public Task DisposeAsync() => apiFactory.ResetDatabase();
 }

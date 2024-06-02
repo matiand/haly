@@ -2,6 +2,7 @@ using Haly.WebApp;
 using Haly.WebApp.Data;
 using Haly.WebApp.Features.CurrentUser.TokenManagement;
 using Haly.WebApp.Models;
+using Haly.WebApp.ThirdPartyApis.Genius;
 using Haly.WebApp.ThirdPartyApis.Spotify;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -56,5 +57,21 @@ public static class WebApplicationFactoryExtensions
         db.SaveChanges();
 
         return factory;
+    }
+
+    public static WebApplicationFactory<IApiMarker> MockGeniusApi(this WebApplicationFactory<IApiMarker> factory,
+        Action<IGeniusApi> configureMock)
+    {
+        return factory.WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureTestServices(services =>
+            {
+                var mock = Substitute.For<IGeniusApi>();
+                configureMock(mock);
+
+                services.RemoveAll<IGeniusApi>();
+                services.AddTransient<IGeniusApi>(_ => mock);
+            });
+        });
     }
 }

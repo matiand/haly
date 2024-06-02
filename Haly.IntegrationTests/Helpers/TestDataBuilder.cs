@@ -1,6 +1,7 @@
 using Bogus;
 using Haly.WebApp.Models;
 using Haly.WebApp.Models.Cards;
+using Haly.WebApp.ThirdPartyApis.Genius.Dtos;
 using Mapster;
 
 namespace Haly.IntegrationTests.Helpers;
@@ -41,4 +42,18 @@ public static class TestDataBuilder
         .RuleFor(i => i.Type, _ => AlbumType.Album)
         .RuleFor(i => i.Artists, _ => [Artist.Generate().Adapt<ArtistBrief>()])
         .RuleFor(i => i.ReleaseDate, f => f.Date.PastDateOnly());
+
+    public static Faker<Lyrics> Lyrics => new Faker<Lyrics>()
+        .CustomInstantiator(f =>
+        {
+            var id = f.Random.AlphaNumeric(length: 12);
+            var url = f.Internet.Url();
+
+            return new Lyrics(id, url);
+        });
+
+    public static Faker<ResultItemDto> GeniusApiResultItem => new Faker<ResultItemDto>()
+        .RuleFor(i => i.Title, f => f.Commerce.ProductName())
+        .RuleFor(i => i.Url, f => f.Internet.Url())
+        .RuleFor(i => i.PrimaryArtist, f => new PrimaryArtistDto { Name = f.Person.FullName });
 }
