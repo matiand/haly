@@ -1,6 +1,7 @@
 using Bogus;
 using Haly.WebApp.Models;
 using Haly.WebApp.Models.Cards;
+using Haly.WebApp.Models.Tracks;
 using Haly.WebApp.ThirdPartyApis.Genius.Dtos;
 using Mapster;
 
@@ -30,6 +31,14 @@ public static class TestDataBuilder
     public static Faker<Playlist> SpotifyPlaylist =>
         Playlist.RuleFor(p => p.Owner, _ => new Owner() { Id = "spotify", Name = "Spotify" });
 
+    public static Faker<AlbumDetailed> Album => new Faker<AlbumDetailed>()
+        .RuleFor(a => a.Id, f => f.Random.AlphaNumeric(length: 12))
+        .RuleFor(a => a.Name, f => f.Commerce.ProductName())
+        .RuleFor(a => a.Type, _ => AlbumType.Album)
+        .RuleFor(a => a.Artists, _ => [Artist.Generate().Adapt<ArtistBrief>()])
+        .RuleFor(a => a.ReleaseDate, f => f.Date.PastDateOnly())
+        .RuleFor(a => a.Tracks, _ => AlbumTrack.Generate(count: 12));
+
     public static Faker<ArtistDetailed> Artist => new Faker<ArtistDetailed>()
         .RuleFor(a => a.Id, f => f.Random.Guid().ToString())
         .RuleFor(a => a.Name, f => f.Person.FullName)
@@ -56,4 +65,24 @@ public static class TestDataBuilder
         .RuleFor(i => i.Title, f => f.Commerce.ProductName())
         .RuleFor(i => i.Url, f => f.Internet.Url())
         .RuleFor(i => i.PrimaryArtist, f => new PrimaryArtistDto { Name = f.Person.FullName });
+
+    private static Faker<AlbumTrack> AlbumTrack => new Faker<AlbumTrack>()
+        .WithTrackBaseRules()
+        .RuleFor(t => t.DiscNumber, value: 1);
+}
+
+public static class TestDataBuilderExtensions
+{
+    public static Faker<T> WithTrackBaseRules<T>(this Faker<T> track) where T : TrackBase
+    {
+        return track
+            .RuleFor(t => t.Id, f => f.Random.AlphaNumeric(length: 12))
+            .RuleFor(t => t.PlaybackId, f => f.Random.AlphaNumeric(length: 12))
+            .RuleFor(t => t.DurationInMs, f => f.Random.Int(min: 50000, max: 500000))
+            .RuleFor(t => t.Name, f => f.Commerce.ProductName())
+            .RuleFor(t => t.IsPlayable, value: true)
+            .RuleFor(t => t.IsExplicit, value: true)
+            .RuleFor(t => t.Type, value: TrackType.Song)
+            .RuleFor(t => t.Artists, [TestDataBuilder.Artist.Generate().Adapt<ArtistBrief>()]);
+    }
 }
