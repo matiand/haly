@@ -1,48 +1,33 @@
 using Haly.WebApp;
+using Haly.WebApp.Data;
 using Haly.WebApp.Features.CurrentUser;
 using Haly.WebApp.Features.CurrentUser.TokenManagement;
 using Haly.WebApp.Models;
 using Haly.WebApp.ThirdPartyApis.Spotify;
 using Mapster;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using NSubstitute;
 
-namespace Haly.IntegrationTests;
+namespace Haly.IntegrationTests.Fixtures;
 
-public class HalyApiFactory : WebApplicationFactory<IApiMarker>
-{
-    protected override void ConfigureWebHost(IWebHostBuilder builder)
-    {
-        // todo: this won't work long term, I guess
-        Environment.SetEnvironmentVariable("SKIP_DATABASE_MIGRATIONS", "true");
-
-        // Disable sentry integration for tests.
-        builder.UseSentry(options => { options.Dsn = ""; });
-    }
-}
-
-public static class SlimHalyApiFactoryExtensions
+public static class WebApplicationFactoryExtensions
 {
     public static WebApplicationFactory<IApiMarker> AuthenticateWith(this WebApplicationFactory<IApiMarker> factory,
-        PrivateUser user)
+        PrivateUser me)
     {
         return factory.WithWebHostBuilder(builder =>
         {
             builder.ConfigureTestServices(services =>
             {
-                services.RemoveAll<ICurrentUserStore>();
-                services.AddSingleton<ICurrentUserStore>(_ =>
-                {
-                    var meStore = Substitute.For<ICurrentUserStore>();
-                    meStore.Token.Returns("foo");
-                    meStore.User.Returns(user.Adapt<PrivateUserDto>());
+                var mock = Substitute.For<ICurrentUserStore>();
+                mock.Token.Returns("foo");
+                mock.User.Returns(me.Adapt<PrivateUserDto>());
 
-                    return meStore;
-                });
+                services.RemoveAll<ICurrentUserStore>();
+                services.AddSingleton<ICurrentUserStore>(_ => mock);
             });
         });
     }
@@ -54,12 +39,24 @@ public static class SlimHalyApiFactoryExtensions
         {
             builder.ConfigureTestServices(services =>
             {
-                var spotifyService = Substitute.For<ISpotifyService>();
-                configureMock(spotifyService);
+                var mock = Substitute.For<ISpotifyService>();
+                configureMock(mock);
 
                 services.RemoveAll<ISpotifyService>();
-                services.AddTransient<ISpotifyService>(_ => spotifyService);
+                services.AddTransient<ISpotifyService>(_ => mock);
             });
         });
+    }
+
+    public static WebApplicationFactory<IApiMarker> SeedDatabase(this WebApplicationFactory<IApiMarker> factory,
+        Action<LibraryContext> addEntities)
+    {
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
+
+        addEntities(db);
+        db.SaveChanges();
+
+        return factory;
     }
 }

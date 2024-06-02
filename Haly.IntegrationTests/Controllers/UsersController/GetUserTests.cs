@@ -1,17 +1,17 @@
 using System.Net;
 using System.Net.Http.Json;
 using FluentAssertions;
-using Haly.WebApp.Features.Playlists;
+using Haly.IntegrationTests.Fixtures;
+using Haly.IntegrationTests.Helpers;
 using Haly.WebApp.Features.Users.GetUser;
-using Mapster;
 using NSubstitute;
 
-namespace Haly.IntegrationTests.Controllers.MeController;
+namespace Haly.IntegrationTests.Controllers.UsersController;
 
-public class GetUserTests(HalyApiFactory apiFactory) : IClassFixture<HalyApiFactory>
+public class GetUserTests(HalyApiWithoutDbFactory apiFactory) : IClassFixture<HalyApiWithoutDbFactory>
 {
     [Fact]
-    public async Task GetUser_Returns200Ok_WhenUserIsFound()
+    public async Task Endpoint_Returns200Ok_WhenUserIsFound()
     {
         // Arrange
         var user = TestDataBuilder.PublicUser.Generate();
@@ -23,7 +23,7 @@ public class GetUserTests(HalyApiFactory apiFactory) : IClassFixture<HalyApiFact
                 spotify.GetUser(Arg.Any<string>()).Returns(user);
                 spotify
                 .IsCurrentUserFollowingCreator(WebApp.Models.CreatorType.User, Arg.Any<string>())
-                .Returns(true);
+                .Returns(returnThis: true);
             })
             .CreateClient();
 

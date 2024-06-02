@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using FluentAssertions;
 using Haly.GeneratedClients;
+using Haly.IntegrationTests.Fixtures;
+using Haly.IntegrationTests.Helpers;
 using Haly.WebApp.Features.ErrorHandling;
 using Microsoft.AspNetCore.Http;
 using NSubstitute;
@@ -10,7 +12,7 @@ using NSubstitute.ReturnsExtensions;
 
 namespace Haly.IntegrationTests.Controllers;
 
-public class ApiExceptionFilterTests(HalyApiFactory apiFactory) : IClassFixture<HalyApiFactory>
+public class ApiExceptionFilterTests(HalyApiWithoutDbFactory apiFactory) : IClassFixture<HalyApiWithoutDbFactory>
 {
     [Fact]
     public async Task Filter_ReturnsAProblemResponse_WhenEndpointThrowsAnException()

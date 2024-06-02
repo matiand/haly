@@ -1,16 +1,18 @@
 using System.Net;
 using System.Net.Http.Json;
 using FluentAssertions;
+using Haly.IntegrationTests.Fixtures;
+using Haly.IntegrationTests.Helpers;
 using Haly.WebApp.Features.Playlists;
 using Mapster;
 using NSubstitute;
 
 namespace Haly.IntegrationTests.Controllers.MeController;
 
-public class CreatePlaylistTests(HalyApiFactory apiFactory) : IClassFixture<HalyApiFactory>
+public class CreatePlaylistTests(HalyApiWithoutDbFactory apiFactory) : IClassFixture<HalyApiWithoutDbFactory>
 {
     [Fact]
-    public async Task Create_Returns201Created_WhenPlaylistIsCreated()
+    public async Task Endpoint_Returns201Created_WhenPlaylistIsCreated()
     {
         // Arrange
         var newPlaylist = TestDataBuilder.Playlist.Generate();
