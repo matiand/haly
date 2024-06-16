@@ -21,13 +21,13 @@ public class ApiExceptionFilterTests(HalyApiWithoutDbFactory apiFactory) : IClas
         var tooManyRequestsException = new ApiException("",
             StatusCodes.Status429TooManyRequests,
             null!,
-            new Dictionary<string,
-            IEnumerable<string>>(),
+            new Dictionary<string, IEnumerable<string>>(),
             null!);
 
         var client = apiFactory
             .AuthenticateWith(user)
-            .MockSpotifyService(spotify => { spotify.GetUser(Arg.Any<string>()).ThrowsAsync(tooManyRequestsException); })
+            .MockSpotifyService(
+                spotify => { spotify.GetUser(Arg.Any<string>()).ThrowsAsync(tooManyRequestsException); })
             .CreateClient();
 
         var response = await client.GetAsync("/Users/foo");
