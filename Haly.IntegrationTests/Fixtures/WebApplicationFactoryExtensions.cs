@@ -47,6 +47,22 @@ public static class WebApplicationFactoryExtensions
         });
     }
 
+    public static WebApplicationFactory<IApiMarker> MockSpotifyPlaybackService(this WebApplicationFactory<IApiMarker> factory,
+        Action<ISpotifyPlaybackService> configureMock)
+    {
+        return factory.WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureTestServices(services =>
+            {
+                var mock = Substitute.For<ISpotifyPlaybackService>();
+                configureMock(mock);
+
+                services.RemoveAll<ISpotifyPlaybackService>();
+                services.AddTransient<ISpotifyPlaybackService>(_ => mock);
+            });
+        });
+    }
+
     public static WebApplicationFactory<IApiMarker> SeedDatabase(this WebApplicationFactory<IApiMarker> factory,
         Action<LibraryContext> addEntities)
     {
