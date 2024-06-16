@@ -66,7 +66,7 @@ public static class TestDataBuilder
         .RuleFor(i => i.Url, f => f.Internet.Url())
         .RuleFor(i => i.PrimaryArtist, f => new PrimaryArtistDto { Name = f.Person.FullName });
 
-    private static Faker<AlbumTrack> AlbumTrack => new Faker<AlbumTrack>()
+    public static Faker<AlbumTrack> AlbumTrack => new Faker<AlbumTrack>()
         .WithTrackBaseRules()
         .RuleFor(t => t.DiscNumber, value: 1);
 }
