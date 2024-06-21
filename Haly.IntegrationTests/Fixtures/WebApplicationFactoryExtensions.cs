@@ -1,5 +1,4 @@
 using Haly.WebApp;
-using Haly.WebApp.Data;
 using Haly.WebApp.Features.CurrentUser.TokenManagement;
 using Haly.WebApp.Models;
 using Haly.WebApp.ThirdPartyApis.Genius;
@@ -61,18 +60,6 @@ public static class WebApplicationFactoryExtensions
                 services.AddTransient<ISpotifyPlaybackService>(_ => mock);
             });
         });
-    }
-
-    public static WebApplicationFactory<IApiMarker> SeedDatabase(this WebApplicationFactory<IApiMarker> factory,
-        Action<LibraryContext> addEntities)
-    {
-        using var scope = factory.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
-
-        addEntities(db);
-        db.SaveChanges();
-
-        return factory;
     }
 
     public static WebApplicationFactory<IApiMarker> MockGeniusApi(this WebApplicationFactory<IApiMarker> factory,

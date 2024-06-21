@@ -100,12 +100,10 @@ public class PutPlaybackTests(HalyApiWithoutDbFactory apiFactory) : IClassFixtur
         IEnumerable<HttpResponseMessage> responses = [noUrisResponse, emptyContextUriResponse, emptyTrackUriResponse];
 
         // Assert
-        noUrisResponse.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-        emptyContextUriResponse.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-        emptyTrackUriResponse.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-
         foreach (var response in responses)
         {
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+
             var problem = await response.Content.ReadFromJsonAsync<ValidationProblem>();
             problem!.Errors.First().Should().Be("Either ContextUri or TrackUri must be provided.");
         }

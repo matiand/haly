@@ -34,8 +34,8 @@ public class GetLatestCompletedNewReleasesJobTests(HalyApiFactory apiFactory) : 
         var followedArtists = TestDataBuilder.Artist.Generate(count: 3).Adapt<List<ArtistCard>>();
 
         var client = apiFactory
-            .AuthenticateWith(currentUser)
             .SeedDatabase(db => db.Users.Add(currentUser))
+            .AuthenticateWith(currentUser)
             .MockSpotifyService(spotify =>
             {
                 spotify.GetCurrentUserFollows().Returns(followedArtists);

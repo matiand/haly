@@ -24,8 +24,8 @@ public class CollectNewReleasesTests(HalyApiFactory apiFactory) : IAsyncLifetime
         var currentUser = TestDataBuilder.Me.Generate();
 
         _client = apiFactory
-            .AuthenticateWith(currentUser)
             .SeedDatabase(db => db.Users.Add(currentUser))
+            .AuthenticateWith(currentUser)
             .MockSpotifyService(spotify =>
             {
                 spotify.GetCurrentUserFollows().Returns(_followedArtists);

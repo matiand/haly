@@ -24,7 +24,7 @@ public class HalyApiFactory : WebApplicationFactory<IApiMarker>, IAsyncLifetime
     {
         await _dbContainer.StartAsync();
 
-        await ApplyMigrations();
+        ApplyMigrations();
         await InitializeRespawner();
     }
 
@@ -43,12 +43,26 @@ public class HalyApiFactory : WebApplicationFactory<IApiMarker>, IAsyncLifetime
         return _respawner.ResetAsync(_dbConnection);
     }
 
-    private async Task ApplyMigrations()
+    // It used to be an extension method, but when running 20+ tests, we would get this error:
+    // More than twenty 'IServiceProvider' instances have been created for internal use by Entity Framework.
+    // Rewriting it to an instance method fixes this issue.
+    public WebApplicationFactory<IApiMarker> SeedDatabase(Action<LibraryContext> addEntities)
     {
         using var scope = Services.CreateScope();
+        using var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
 
-        var context = scope.ServiceProvider.GetRequiredService<LibraryContext>();
-        await context.Database.MigrateAsync();
+        addEntities(db);
+        db.SaveChanges();
+
+        return this;
+    }
+
+    private void ApplyMigrations()
+    {
+        using var scope = Services.CreateScope();
+        using var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
+
+        db.Database.Migrate();
     }
 
     private async Task InitializeRespawner()

@@ -21,8 +21,8 @@ public class UpdatePlaylistDetailsTests(HalyApiFactory apiFactory) : IAsyncLifet
         var playlist = TestDataBuilder.Playlist.Generate();
 
         var client = apiFactory
-            .AuthenticateWith(TestDataBuilder.Me.Generate())
             .SeedDatabase(db => db.Playlists.Add(playlist))
+            .AuthenticateWith(TestDataBuilder.Me.Generate())
             .MockSpotifyService(spotify =>
                 spotify.UpdatePlaylistDetails(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>())
                     .Returns(Task.CompletedTask))
@@ -47,8 +47,8 @@ public class UpdatePlaylistDetailsTests(HalyApiFactory apiFactory) : IAsyncLifet
         var playlist = TestDataBuilder.Playlist.Generate();
 
         var client = apiFactory
-            .AuthenticateWith(TestDataBuilder.Me.Generate())
             .SeedDatabase(db => db.Playlists.Add(playlist))
+            .AuthenticateWith(TestDataBuilder.Me.Generate())
             .MockSpotifyService(spotify =>
                 spotify.UpdatePlaylistDetails(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>())
                     .Returns(Task.CompletedTask))

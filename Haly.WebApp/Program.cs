@@ -13,9 +13,9 @@ using Haly.WebApp.ThirdPartyApis.Spotify;
 using Mapster;
 using Refit;
 
-// Configure Mapster and validate that our mappings are correct
-// We need to clear the global settings first, otherwise we can get an exception we running
-// integration tests in parallel.
+// Configure Mapster and validate that our mappings are correct.
+// We clear the global settings first, otherwise we can get an exception when running integration
+// tests in parallel.
 TypeAdapterConfig.GlobalSettings.RuleMap.Clear();
 TypeAdapterConfig.GlobalSettings.Scan(typeof(Program).Assembly);
 TypeAdapterConfig.GlobalSettings.Compile();

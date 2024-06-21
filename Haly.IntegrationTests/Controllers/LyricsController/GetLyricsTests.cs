@@ -27,6 +27,7 @@ public class GetLyricsTests(HalyApiFactory apiFactory) : IAsyncLifetime
     public async Task Endpoint_ReturnsLyricsDto_IfFound()
     {
         var lyrics = TestDataBuilder.Lyrics.Generate();
+
         var client = apiFactory
             .SeedDatabase(db => db.LyricsSet.Add(lyrics))
             .CreateClient();
