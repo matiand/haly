@@ -77,7 +77,6 @@ public static class TestDataBuilder
         .RuleFor(t => t.AddedAt, _ => DateTimeOffset.UtcNow)
         .RuleFor(t => t.Album, _ => ReleaseItem.Generate().Adapt<AlbumBrief>())
         .FinishWith((_, track) => track.QueryData = new PlaylistTrackQueryData(track.Name, track.Album, track.Artists));
-
 }
 
 public static class TestDataBuilderExtensions

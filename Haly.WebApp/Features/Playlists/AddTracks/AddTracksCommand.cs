@@ -33,7 +33,9 @@ public class AddTracksCommandHandler(LibraryContext db, ISpotifyService spotify)
         }
 
         // Track uris that are not already in the playlist.
-        var newTrackUris = trackUris.Where(uri => !cachedPlaylist.Tracks.Select(t => t.Uri).Contains(uri)).ToList();
+        var newTrackUris = trackUris
+            .Where(uri => !cachedPlaylist.Tracks.Select(t => t.Uri).Contains(uri))
+            .ToList();
         var hasDuplicates = newTrackUris.Count != trackUris.Count;
 
         if (hasDuplicates && request.Body.DuplicatesStrategy == DuplicatesStrategy.FailWhenAnyDuplicate)

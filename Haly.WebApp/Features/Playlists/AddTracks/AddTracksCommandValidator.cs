@@ -11,8 +11,8 @@ public class AddTracksCommandValidator : AbstractValidator<AddTracksCommand>
         RuleFor(x => x.Body.DuplicatesStrategy).IsInEnum();
 
         RuleFor(command => command.Body.CollectionUri)
-             .Must(uri => !string.IsNullOrWhiteSpace(uri))
-             .When(command => command.Body.TrackUris is null || !command.Body.TrackUris.Any())
+             .NotEmpty()
+             .When(command => command.Body.TrackUris is null || command.Body.TrackUris.All(string.IsNullOrWhiteSpace))
              .WithMessage("Either CollectionUri or TrackUris must be provided.");
 
         RuleFor(command => command.Body.TrackUris)
