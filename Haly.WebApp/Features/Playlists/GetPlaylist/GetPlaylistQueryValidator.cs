@@ -13,6 +13,6 @@ public class GetPlaylistQueryValidator : AbstractValidator<GetPlaylistQuery>
     private bool BeValidSortOrder(string? sortOrder)
     {
         return Regex.IsMatch(sortOrder!,
-            "title|title_desc|artist|artist_desc|album|album_desc|added_at|added_at_desc|duration|duration_desc");
+            "^(title|title_desc|artist|artist_desc|album|album_desc|added_at|added_at_desc|duration|duration_desc)$");
     }
 }

@@ -24,10 +24,10 @@ public class GetPlaylistHandler(LibraryContext db, ITotalDurationService totalDu
 
         if (playlist is null) return null;
 
-        // Avoid using ProjectToType extension, it's buggy and usually performs worse than Adapt
         playlist.Tracks = new List<PlaylistTrack>();
         var dto = playlist.Adapt<PlaylistWithTracksDto>();
 
+        // Avoid using ProjectToType extension method, it's buggy and usually performs worse than Adapt
         var tracks = db.PlaylistTracks
             .Where(t => t.PlaylistId == request.Id)
             .OrderBy(request.SortOrder);

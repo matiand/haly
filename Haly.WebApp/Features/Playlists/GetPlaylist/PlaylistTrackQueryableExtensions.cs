@@ -16,8 +16,10 @@ public static class PlaylistTrackQueryableExtensions
             "artist_desc" => queryable.OrderByDescending(t => t.QueryData.ArtistName)
                 .ThenBy(t => t.QueryData.AlbumName)
                 .ThenBy(t => t.PositionInAlbum),
-            "album" => queryable.OrderBy(t => t.QueryData.AlbumName).ThenBy(t => t.PositionInAlbum),
-            "album_desc" => queryable.OrderByDescending(t => t.QueryData.AlbumName).ThenBy(t => t.PositionInAlbum),
+            "album" => queryable.OrderBy(t => t.QueryData.AlbumName)
+                .ThenBy(t => t.PositionInAlbum),
+            "album_desc" => queryable.OrderByDescending(t => t.QueryData.AlbumName)
+                .ThenBy(t => t.PositionInAlbum),
             "added_at" => queryable.OrderBy(t => t.AddedAt)
                 .ThenBy(t => t.QueryData.AlbumName)
                 .ThenBy(t => t.PositionInAlbum),

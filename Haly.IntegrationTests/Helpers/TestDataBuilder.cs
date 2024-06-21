@@ -69,6 +69,15 @@ public static class TestDataBuilder
     public static Faker<AlbumTrack> AlbumTrack => new Faker<AlbumTrack>()
         .WithTrackBaseRules()
         .RuleFor(t => t.DiscNumber, value: 1);
+
+    public static Faker<PlaylistTrack> PlaylistTrack => new Faker<PlaylistTrack>()
+        .WithTrackBaseRules()
+        .RuleFor(t => t.PositionInPlaylist, f => f.IndexFaker)
+        .RuleFor(t => t.PositionInAlbum, f => f.IndexFaker)
+        .RuleFor(t => t.AddedAt, _ => DateTimeOffset.UtcNow)
+        .RuleFor(t => t.Album, _ => ReleaseItem.Generate().Adapt<AlbumBrief>())
+        .FinishWith((_, track) => track.QueryData = new PlaylistTrackQueryData(track.Name, track.Album, track.Artists));
+
 }
 
 public static class TestDataBuilderExtensions
