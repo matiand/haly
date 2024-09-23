@@ -42,7 +42,7 @@ public class JobsController : ApiControllerBase
     [HttpPost("new-releases")]
     [SwaggerOperation(Summary = "Collect new releases from current user's followed artists")]
     [SwaggerResponse(statusCode: 204, "New releases collected")]
-    [CallsSpotifyApi()]
+    [CallsSpotifyApi]
     public async Task<NoContentResult> CollectNewReleases(ICurrentUserStore meStore)
     {
         var user = meStore.User!;

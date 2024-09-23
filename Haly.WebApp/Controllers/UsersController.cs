@@ -13,7 +13,7 @@ public class UsersController : ApiControllerBase
     [SwaggerOperation(Summary = "Get user", Description = "Fetch user from Spotify")]
     [SwaggerResponse(statusCode: 200, "A user", typeof(UserProfileDto))]
     [SwaggerResponse(statusCode: 404, "User not found", typeof(Problem))]
-    [CallsSpotifyApi()]
+    [CallsSpotifyApi]
     public async Task<ActionResult<UserProfileDto>> GetUser(string id)
     {
         var response = await Mediator.Send(new GetUserQuery(id));

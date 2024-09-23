@@ -73,6 +73,7 @@ public class MeController : ApiControllerBase
     [HttpGet("tracks")]
     [SwaggerOperation(Summary = "Get current user's 'Liked Songs' collection from our cache")]
     [SwaggerResponse(statusCode: 200, "'Liked Songs' collection", typeof(GetMyLikedSongsQueryResponse))]
+    [CallsSpotifyApi]
     public async Task<GetMyLikedSongsQueryResponse> GetMyLikedSongs(ICurrentUserStore meStore)
     {
         var response = await Mediator.Send(new GetMyLikedSongsQuery(meStore.User!));

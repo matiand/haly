@@ -37,7 +37,7 @@ public class PlaylistsController : ApiControllerBase
     [SwaggerResponse(statusCode: 201, "Playlist created")]
     [SwaggerResponse(statusCode: 204, "Playlist updated")]
     [SwaggerResponse(statusCode: 404, "Playlist not found", typeof(Problem))]
-    [CallsSpotifyApi()]
+    [CallsSpotifyApi(SpotifyScopes.PlaylistReadPrivate)]
     public async Task<ActionResult> PutPlaylist(string id, ICurrentUserStore meStore, bool forceUpdate = false)
     {
         var user = meStore.User!;

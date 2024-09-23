@@ -13,7 +13,7 @@ public class ArtistsController : ApiControllerBase
     [HttpGet("{id}")]
     [SwaggerOperation(Summary = "Get artist", Description = "Fetch artist from Spotify")]
     [SwaggerResponse(statusCode: 200, "An artist", typeof(ArtistDetailedDto))]
-    [CallsSpotifyApi()]
+    [CallsSpotifyApi]
     public async Task<ArtistDetailedDto> GetArtist(string id, ICurrentUserStore meStore)
     {
         var currentUser = meStore.User!;
@@ -26,7 +26,7 @@ public class ArtistsController : ApiControllerBase
     [SwaggerOperation(Summary = "Get artist's discography",
         Description = "Fetch releases created by the artist from Spotify")]
     [SwaggerResponse(statusCode: 200, "A list of releases that belong to the artist", typeof(ArtistDiscographyDto))]
-    [CallsSpotifyApi()]
+    [CallsSpotifyApi]
     public async Task<ArtistDiscographyDto> GetArtistDiscography(string id, ICurrentUserStore meStore)
     {
         var currentUser = meStore.User!;
@@ -39,7 +39,7 @@ public class ArtistsController : ApiControllerBase
     [SwaggerOperation(Summary = "Get artist's appearances",
         Description = "Fetch releases that the artist appears on from Spotify")]
     [SwaggerResponse(statusCode: 200, "A list of releases the artist appears on", typeof(ArtistAppearancesDto))]
-    [CallsSpotifyApi()]
+    [CallsSpotifyApi]
     public async Task<ArtistAppearancesDto> GetArtistAppearances(string id, ICurrentUserStore meStore)
     {
         var currentUser = meStore.User!;
