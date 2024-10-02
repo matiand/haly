@@ -11,7 +11,7 @@ import useLatestNewReleasesJobQuery from "./useLatestNewReleasesJobQuery";
 const title = "New Releases";
 
 function NewReleasesWrapper() {
-    useDocumentTitle("New Releases");
+    useDocumentTitle(title);
 
     const query = useLatestNewReleasesJobQuery();
 

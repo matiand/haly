@@ -43,7 +43,8 @@ const MinorGradient = styled("div", {
 });
 
 const MiniGradient = styled(MinorGradient, {
-    height: "140px",
+    background: `linear-gradient(rgba(0,0,0,.33) 0%, $black600 100%), url(${noiseUrl}), $$color`,
+    height: "144px",
     top: 0,
 });
 

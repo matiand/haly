@@ -71,7 +71,8 @@ export const pageDominantColorAtom = atom((get) => {
     const pageContext = get(pageContextAtom);
     if (!pageContext) return null;
 
-    if (pageContext.type === "collection" || pageContext.type === "basic") return theme.colors.dominantPurple;
+    if (pageContext.type === "collection") return theme.colors.dominantPurple;
+    if (pageContext.type === "basic") return theme.colors.dominantBlue;
 
     const imageUrl = pageContext.data.imageUrl;
     if (!imageUrl) return theme.colors.dominantDefault;

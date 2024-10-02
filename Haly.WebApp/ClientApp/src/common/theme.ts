@@ -53,6 +53,8 @@ export const theme = {
         dominantDefault: "#535353",
         // 'Liked Songs' purple
         dominantPurple: "#5038a0",
+        // Blue for basic pages
+        dominantBlue: "#3200ff",
     },
     shadows: {
         collectionImage: "rgba(0, 0, 0, 0.5)",
