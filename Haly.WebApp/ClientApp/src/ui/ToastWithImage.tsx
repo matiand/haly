@@ -24,7 +24,7 @@ const Wrapper = styled("div", {
     gap: "$500",
 
     img: {
-        border: "1px solid $black800",
+        border: "1px solid $black600",
         borderRadius: "4px",
     },
 
