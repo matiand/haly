@@ -28,6 +28,7 @@ public interface ISpotifyService
     Task<List<RecommendedTrack>> GetRecommendations(string userMarket, string? trackIds, string? artistIds);
     Task<List<Track>> GetQueue();
     Task<List<Track>> GetRecentlyPlayedTracks();
+    Task<List<Card>> GetTracks(IReadOnlyCollection<string> trackIds, string userMarket);
 
     Task FollowCreator(CreatorType creatorType, string creatorId);
     Task UnfollowCreator(CreatorType creatorType, string creatorId);

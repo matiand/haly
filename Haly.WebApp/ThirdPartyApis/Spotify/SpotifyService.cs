@@ -335,6 +335,14 @@ public sealed class SpotifyService : ISpotifyService
         return tracks.Where(t => t.IsSong).ToList();
     }
 
+    public async Task<List<Card>> GetTracks(IReadOnlyCollection<string> trackIds, string userMarket)
+    {
+        var commaSeparatedIds = string.Join(",", trackIds);
+        var response = await _spotifyClient.GetSeveralTracksAsync(commaSeparatedIds, userMarket);
+
+        return response.Tracks.Adapt<List<Card>>();
+    }
+
     public Task FollowCreator(CreatorType creatorType, string creatorId)
     {
         var type = creatorType is CreatorType.Artist ? Type2.Artist : Type2.User;
