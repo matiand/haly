@@ -5,17 +5,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Haly.WebApp.Features.Playlists.UpdatePlaylistDetails;
 
-public record UpdatePlaylistDetailsCommand(string PlaylistId, UpdatePlaylistDetailsRequestBody Body) : IRequest<Unit>;
+public record UpdatePlaylistDetailsCommand(string PlaylistId, UpdatePlaylistDetailsRequestBody Body) : IRequest;
 
 public class UpdatePlaylistDetailsCommandHandler(ISpotifyService spotify, LibraryContext db)
-    : IRequestHandler<UpdatePlaylistDetailsCommand, Unit>
+    : IRequestHandler<UpdatePlaylistDetailsCommand>
 {
-    public async Task<Unit> Handle(UpdatePlaylistDetailsCommand request, CancellationToken cancellationToken)
+    public async Task Handle(UpdatePlaylistDetailsCommand request, CancellationToken cancellationToken)
     {
         await spotify.UpdatePlaylistDetails(request.PlaylistId, request.Body.Name, request.Body.Description);
 
         var playlist = await db.Playlists.FirstOrDefaultAsync(p => p.Id == request.PlaylistId, cancellationToken);
-        if (playlist is null) return Unit.Value;
+        if (playlist is null) return;
 
         playlist.Name = request.Body.Name;
         // Their API does not accept empty descriptions, so we only update it when it's not empty.
@@ -25,7 +25,5 @@ public class UpdatePlaylistDetailsCommandHandler(ISpotifyService spotify, Librar
         }
 
         await db.SaveChangesAsync(cancellationToken);
-
-        return Unit.Value;
     }
 }

@@ -32,7 +32,7 @@ Whenever a new spec version is published, carefully update it, so that our fixes
 -   `set-repeat-mode-on-users-playback` - add _202_ response (same as _204_)
 -   `start-a-users-playback` - add _202_ response (same as _204_)
 -   `pause-a-users-playback` - add _202_ response (same as _204_)
--   `add-to-queue` - add _202_ response (same as _204_)
+-   `add-to-queue` - add _202_ and _200_ response (same as _204_)
 -   `add-tracks-to-playlist` - add _200_ response (same as _201_)
 -   `QueueObject` - set as nullable: **currently_playing**
 -   `PlayHistoryObject` - set as nullable: **context**

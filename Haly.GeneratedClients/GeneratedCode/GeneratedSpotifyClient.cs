@@ -10151,7 +10151,7 @@ namespace Haly.GeneratedClients
         /// <remarks>
         /// Add an item to the end of the user's current playback queue. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.
         /// </remarks>
-        /// <returns>Command accepted</returns>
+        /// <returns>Ok</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task AddToQueueAsync(string uri, string? device_id = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
@@ -10202,6 +10202,11 @@ namespace Haly.GeneratedClients
                         ProcessResponse(client_, response_);
 
                         var status_ = (int)response_.StatusCode;
+                        if (status_ == 200)
+                        {
+                            return;
+                        }
+                        else
                         if (status_ == 202)
                         {
                             return;

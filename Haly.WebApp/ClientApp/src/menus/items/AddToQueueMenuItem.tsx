@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
 import halyClient from "../../halyClient";
+import { showToastOnProblem } from "../../queryClient";
 
 type AddToQueueMenuItemProps = {
     collectionUri?: string;
@@ -15,6 +16,7 @@ function AddToQueueMenuItem({ collectionUri, trackUris }: AddToQueueMenuItemProp
         onSuccess: () => {
             toast("Added to queue.");
         },
+        onError: showToastOnProblem,
     });
 
     const onClick = () =>
