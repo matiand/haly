@@ -5,6 +5,7 @@ import { HeartMutationParams } from "../../common/useHeartMutations";
 import ContextMenu from "../../menus/ContextMenu";
 import AddToPlaylistMenuItem from "../../menus/items/AddToPlaylistMenuItem";
 import AddToQueueMenuItem from "../../menus/items/AddToQueueMenuItem";
+import BacklogMenuItems from "../../menus/items/BacklogMenuItems";
 import HeartMenuItem from "../../menus/items/HeartMenuItem";
 import ShareMenuItems from "../../menus/items/ShareMenuItems";
 import { AnchorPointMenuProps } from "../../menus/useContextMenu";
@@ -19,6 +20,7 @@ type CardContextMenuProps = {
 };
 
 function CardContextMenu({ id, name, uri, menuProps }: CardContextMenuProps) {
+    // todo: maybe use a class for getting the type of uri?
     const type = getTypeFromUri(uri);
 
     return (
@@ -32,6 +34,8 @@ function CardContextMenu({ id, name, uri, menuProps }: CardContextMenuProps) {
             {type === "album" && <AddToQueueMenuItem collectionUri={uri} />}
             <MenuDivider />
             <AddToPlaylistMenuItem collectionUri={uri} />
+            <MenuDivider />
+            <BacklogMenuItems uris={[uri]} />
             <MenuDivider />
             <ShareMenuItems type={type} id={id} name={name} path={`/${type}/${id}`} />
         </ContextMenu>

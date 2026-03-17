@@ -3,6 +3,7 @@ import { useAtomValue } from "jotai";
 import { useCallback } from "react";
 
 import { DuplicatesStrategy } from "../../generated/haly";
+import useBacklogMutations from "../backlog/useBacklogMutations";
 import { selectedTracksAtom } from "../common/atoms/trackAtoms";
 import useHeartMutations from "../common/useHeartMutations";
 import halyClient from "../halyClient";
@@ -26,9 +27,11 @@ function useDragEventHandlers() {
 
     const selectedTracks = useAtomValue(selectedTracksAtom);
     const { follow } = useHeartMutations();
+    const { addToBacklog } = useBacklogMutations();
     const createPlaylist = useCreatePlaylistMutation();
     const addToPlaylist = useAddToPlaylistMutation();
     const moveToPlaylist = useMoveToPlaylistMutation();
+
     const onDragEnd = useCallback(
         (e: DragEndEvent) => {
             document.body.classList.remove(dndClassNames.draggingInProgress);
@@ -141,13 +144,19 @@ function useDragEventHandlers() {
             }
 
             if (areaId === "backlog") {
-                console.log("The backlog drop area is not implemented yet");
-                console.log("Received:", item.type, item.id);
+                if (item.type === "table-row" && selectedTracks.length > 0) {
+                    const uris = selectedTracks.map(({ track }) => track.uri!);
+                    addToBacklog.mutate(uris);
+                } else if (item.type === "streamed-track" || item.type === "table-row") {
+                    addToBacklog.mutate(`spotify:track:${item.id}`);
+                } else {
+                    addToBacklog.mutate(`spotify:${item.type}:${item.id}`);
+                }
 
                 return;
             }
         },
-        [addToPlaylist, createPlaylist, moveToPlaylist, follow, selectedTracks],
+        [addToPlaylist, createPlaylist, moveToPlaylist, follow, addToBacklog, selectedTracks],
     );
 
     return {

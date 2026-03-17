@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using Haly.WebApp.Models.Jobs;
+using Haly.WebApp.Models.Todos;
 
 namespace Haly.WebApp.Models;
 
@@ -15,6 +16,8 @@ public class PrivateUser
     public List<string> LinkedPlaylistsOrder { get; set; } = new();
 
     public List<RefetchPlaylistTracksJob> RefetchPlaylistTracksJobs { get; set; }
+
+    public List<Todo> Todos { get; set; }
 
     public bool IsPlaybackAllowed => Plan is Plan.Premium;
     public string LikedSongsCollectionId => $"LikesOf_{Id}";

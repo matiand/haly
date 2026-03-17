@@ -5,6 +5,7 @@ import { StreamedTrackWithIdDto } from "../../common/atoms/playbackAtoms";
 import { HeartMutationParams } from "../../common/useHeartMutations";
 import AddToPlaylistMenuItem from "../../menus/items/AddToPlaylistMenuItem";
 import AddToQueueMenuItem from "../../menus/items/AddToQueueMenuItem";
+import BacklogMenuItems from "../../menus/items/BacklogMenuItems";
 import GoToMenuItem from "../../menus/items/GoToMenuItem";
 import HeartMenuItem from "../../menus/items/HeartMenuItem";
 import MoveToPlaylistMenuItem from "../../menus/items/MoveToPlaylistMenuItem";
@@ -71,6 +72,9 @@ function TrackMenuItems({
                 {!disallowAddToQueue && <AddToQueueMenuItem trackUris={trackUris} />}
 
                 <MenuDivider />
+                <BacklogMenuItems uris={trackUris} />
+
+                <MenuDivider />
                 {!disallowGoToArtist && <GoToMenuItem artists={track.artists} />}
                 {"album" in track && <GoToMenuItem album={track.album} />}
                 <MenuDivider />
@@ -110,6 +114,9 @@ function TrackMenuItems({
             )}
 
             <AddToPlaylistMenuItem trackUris={trackUris} />
+
+            <MenuDivider />
+            <BacklogMenuItems uris={trackUris} />
         </>
     );
 }

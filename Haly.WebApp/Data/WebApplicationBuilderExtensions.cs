@@ -27,11 +27,6 @@ public static class WebApplicationBuilderExtensions
         dataSourceBuilder.MapEnum<Plan>();
         dataSourceBuilder.MapEnum<TrackType>();
 
-        if (builder.Environment.IsDevelopment())
-        {
-            dataSourceBuilder.EnableParameterLogging();
-        }
-
         return dataSourceBuilder.Build();
     }
 }

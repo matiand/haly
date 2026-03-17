@@ -15,6 +15,7 @@ export const theme = {
         secondary600: "#2582F2",
         secondary700: "#0F75F1",
 
+        white200: "#888888",
         white300: "#9d9d9d",
         white400: "#a7a7a7",
         white500: "#b3b3b3",
@@ -22,6 +23,7 @@ export const theme = {
         white700: "#bdbdbd",
         white800: "#ffffff",
 
+        black50: "#4b4b4b",
         black100: "#3e3e3e",
         black200: "#282828",
         black300: "#232323",

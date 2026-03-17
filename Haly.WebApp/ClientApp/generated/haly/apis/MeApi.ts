@@ -142,6 +142,7 @@ export class MeApi extends runtime.BaseAPI {
     }
 
     /**
+     * This endpoint calls Spotify API.
      * Get current user\'s \'Liked Songs\' collection from our cache
      */
     async getMyLikedSongsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMyLikedSongsQueryResponse>> {
@@ -160,6 +161,7 @@ export class MeApi extends runtime.BaseAPI {
     }
 
     /**
+     * This endpoint calls Spotify API.
      * Get current user\'s \'Liked Songs\' collection from our cache
      */
     async getMyLikedSongs(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMyLikedSongsQueryResponse> {

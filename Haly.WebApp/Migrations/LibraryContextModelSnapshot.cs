@@ -21,7 +21,7 @@ namespace Haly.WebApp.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.0-preview.1.23111.4")
+                .HasAnnotation("ProductVersion", "8.0.2")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "plan", new[] { "free", "premium" });
@@ -155,6 +155,39 @@ namespace Haly.WebApp.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Haly.WebApp.Models.Todos.Todo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Uri")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "Uri");
+
+                    b.ToTable("Todos");
+                });
+
             modelBuilder.Entity("Haly.WebApp.Models.Tracks.PlaylistTrack", b =>
                 {
                     b.Property<string>("PlaylistId")
@@ -230,6 +263,17 @@ namespace Haly.WebApp.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Haly.WebApp.Models.Todos.Todo", b =>
+                {
+                    b.HasOne("Haly.WebApp.Models.PrivateUser", "User")
+                        .WithMany("Todos")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Haly.WebApp.Models.Tracks.PlaylistTrack", b =>
                 {
                     b.HasOne("Haly.WebApp.Models.Playlist", null)
@@ -247,6 +291,8 @@ namespace Haly.WebApp.Migrations
             modelBuilder.Entity("Haly.WebApp.Models.PrivateUser", b =>
                 {
                     b.Navigation("RefetchPlaylistTracksJobs");
+
+                    b.Navigation("Todos");
                 });
 #pragma warning restore 612, 618
         }

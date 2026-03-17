@@ -5,6 +5,7 @@ apis/JobsApi.ts
 apis/LyricsApi.ts
 apis/MeApi.ts
 apis/MeFollowingApi.ts
+apis/MeTodosApi.ts
 apis/PlayerApi.ts
 apis/PlaylistsApi.ts
 apis/SearchApi.ts
@@ -13,6 +14,7 @@ apis/index.ts
 index.ts
 models/AddToQueueRequest.ts
 models/AddToQueueRequestBody.ts
+models/AddTodosRequestBody.ts
 models/AddTracksRequest.ts
 models/AddTracksRequestBody.ts
 models/AlbumBriefDto.ts
@@ -24,7 +26,9 @@ models/ArtistCardDto.ts
 models/ArtistDetailedDto.ts
 models/ArtistDetailedDtoHighlightedPlaylist.ts
 models/ArtistDiscographyDto.ts
+models/BacklogDto.ts
 models/CreatorType.ts
+models/DeleteMyTodosRequest.ts
 models/DeviceDto.ts
 models/DuplicateProblem.ts
 models/DuplicateType.ts
@@ -35,6 +39,7 @@ models/FollowedArtistDto.ts
 models/GeniusQueryBody.ts
 models/GetMyLikedSongsQueryResponse.ts
 models/LyricsDto.ts
+models/MarkAsCompletedRequest.ts
 models/NewReleasesJobDto.ts
 models/OwnerBriefDto.ts
 models/PaginatedTracksDto.ts
@@ -55,15 +60,19 @@ models/Problem.ts
 models/PutLyricsRequest.ts
 models/PutPlaybackRequest.ts
 models/ReleaseItemDto.ts
+models/RemoveTodosRequestBody.ts
 models/RemoveTrackDto.ts
 models/RemoveTracksRequest.ts
 models/RemoveTracksRequestBody.ts
+models/SaveMyTodosRequest.ts
 models/SearchType.ts
 models/SpotifySearchResultsDto.ts
+models/TodoDto.ts
 models/TrackDto.ts
 models/UpdatePlaybackRequestBody.ts
 models/UpdatePlaylistDetailsRequest.ts
 models/UpdatePlaylistDetailsRequestBody.ts
+models/UpdateTodosRequestBody.ts
 models/UserFeedDto.ts
 models/UserProfileDto.ts
 models/ValidationProblem.ts

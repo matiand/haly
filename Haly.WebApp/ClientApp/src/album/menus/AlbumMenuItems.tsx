@@ -4,6 +4,7 @@ import { AlbumBriefDto, AlbumDetailedDto, PlaylistTrackDtoAlbum, ReleaseItemDto 
 import { HeartMutationParams } from "../../common/useHeartMutations";
 import AddToPlaylistMenuItem from "../../menus/items/AddToPlaylistMenuItem";
 import AddToQueueMenuItem from "../../menus/items/AddToQueueMenuItem";
+import BacklogMenuItems from "../../menus/items/BacklogMenuItems";
 import HeartMenuItem from "../../menus/items/HeartMenuItem";
 import ShareMenuItems from "../../menus/items/ShareMenuItems";
 import useIsAlbumInLibrary from "../useIsAlbumInLibrary";
@@ -33,6 +34,9 @@ function AlbumMenuItems({ album }: AlbumMenuItemsProps) {
             <MenuDivider />
             <AddToPlaylistMenuItem collectionUri={albumUri} />
             <MenuDivider />
+            <BacklogMenuItems uris={[albumUri]} />
+            <MenuDivider />
+
             <ShareMenuItems type="album" id={album.id} name={album.name} path={`/album/${album.id}`} />
         </>
     );

@@ -3,6 +3,7 @@ import { MenuDivider } from "@szhsin/react-menu";
 import { PlaylistBriefDto, PlaylistWithTracksDto } from "../../../generated/haly";
 import { HeartMutationParams } from "../../common/useHeartMutations";
 import AddToPlaylistMenuItem from "../../menus/items/AddToPlaylistMenuItem";
+import BacklogMenuItems from "../../menus/items/BacklogMenuItems";
 import EditPlaylistDetailsMenuItem from "../../menus/items/EditPlaylistDetailsMenuItem";
 import ForcePlaylistSyncMenuItem from "../../menus/items/ForcePlaylistSyncMenuItem";
 import HeartMenuItem from "../../menus/items/HeartMenuItem";
@@ -64,6 +65,9 @@ function PlaylistMenuItems({
                 }}
             />
             <AddToPlaylistMenuItem collectionUri={playlistUri} />
+
+            <MenuDivider />
+            <BacklogMenuItems uris={[playlistUri]} />
 
             <MenuDivider />
             <ShareMenuItems type="playlist" id={playlist.id} name={playlist.name} path={`/playlist/${playlist.id}`} />

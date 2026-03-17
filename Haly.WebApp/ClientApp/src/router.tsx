@@ -4,6 +4,7 @@ import Album from "./album/Album";
 import AllAppearsOnCards from "./artist/AllAppearsOnCards";
 import AllDiscographyCards from "./artist/AllDiscographyCards";
 import Artist from "./artist/Artist";
+import Backlog from "./backlog/Backlog";
 import Home from "./home/Home";
 import NewReleasesWrapper from "./new-releases/NewReleasesWrapper";
 import LikedSongs from "./playlist/LikedSongs";
@@ -35,6 +36,10 @@ const router = createBrowserRouter([
             {
                 path: "/me/new-releases",
                 element: <NewReleasesWrapper />,
+            },
+            {
+                path: "/me/backlog",
+                element: <Backlog />,
             },
             {
                 path: "/me/following",

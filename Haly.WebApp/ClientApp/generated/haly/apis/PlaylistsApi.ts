@@ -204,7 +204,7 @@ export class PlaylistsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Fetch playlist from Spotify and update our cache if it\'s changed<br/>This endpoint calls Spotify API.
+     * Fetch playlist from Spotify and update our cache if it\'s changed<br/>This endpoint calls Spotify API.<br/>Scopes needed: <b> playlist-read-private </b>
      * Update playlist
      */
     async putPlaylistRaw(requestParameters: PutPlaylistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -231,7 +231,7 @@ export class PlaylistsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Fetch playlist from Spotify and update our cache if it\'s changed<br/>This endpoint calls Spotify API.
+     * Fetch playlist from Spotify and update our cache if it\'s changed<br/>This endpoint calls Spotify API.<br/>Scopes needed: <b> playlist-read-private </b>
      * Update playlist
      */
     async putPlaylist(requestParameters: PutPlaylistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {

@@ -52,7 +52,7 @@ export const StyledMenu = styled(ControlledMenu, {
     },
 
     [`${menuDividerSelector.name}`]: {
-        backgroundColor: "$black100",
+        backgroundColor: "$black50",
         height: "1px",
         padding: "0",
     },

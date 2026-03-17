@@ -1,3 +1,5 @@
+using Haly.WebApp.Controllers;
+using Haly.WebApp.Features.Todos;
 using Microsoft.OpenApi.Models;
 
 namespace Haly.WebApp.Features.Swagger;
@@ -27,6 +29,9 @@ public static class WebApplicationBuilderExtensions
 
             options.DocumentFilter<TagOrderFilter>();
             options.OperationFilter<CallsSpotifyApiFilter>();
+
+            // todo: do i still need it?
+            options.MapType<HalyUri>(() => new OpenApiSchema { Type = "string" });
         });
     }
 }

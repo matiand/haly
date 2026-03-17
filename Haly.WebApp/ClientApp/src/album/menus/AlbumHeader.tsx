@@ -12,6 +12,7 @@ type AlbumHeaderProps = {
     onContextMenu: (e: React.MouseEvent) => void;
 };
 
+// todo: this shouldn't be here
 function AlbumHeader({ album, onContextMenu }: AlbumHeaderProps) {
     const setModal = useSetAtom(modalAtom);
 

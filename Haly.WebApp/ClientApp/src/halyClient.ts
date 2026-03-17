@@ -6,6 +6,7 @@ import {
     LyricsApi,
     MeApi,
     MeFollowingApi,
+    MeTodosApi,
     Middleware,
     PlayerApi,
     PlaylistsApi,
@@ -36,6 +37,7 @@ const config = new Configuration({
 export default {
     me: new MeApi(config),
     meFollowing: new MeFollowingApi(config),
+    meTodos: new MeTodosApi(config),
     playlists: new PlaylistsApi(config),
     player: new PlayerApi(config),
     users: new UsersApi(config),
